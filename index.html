@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Web Dev Course — ১০ দিনের সিলেবাস</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f1a;
+      --card: #1a1a2e;
+      --accent: #7c3aed;
+      --accent2: #06b6d4;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #2d2d4e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+      background: radial-gradient(ellipse at top, #1e1040 0%, var(--bg) 70%);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(124,58,237,0.2);
+      border: 1px solid var(--accent);
+      color: #a78bfa;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #a78bfa, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat strong { display: block; font-size: 1.8rem; color: #a78bfa; }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+
+    /* SECTION */
+    section { padding: 60px 20px; max-width: 900px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* DAY CARDS */
+    .days { display: flex; flex-direction: column; gap: 16px; }
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .day-card:hover { border-color: var(--accent); }
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      cursor: pointer;
+      gap: 16px;
+    }
+    .day-header-left { display: flex; align-items: center; gap: 16px; }
+    .day-num {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .day-title { font-weight: 600; font-size: 1rem; }
+    .day-arrow {
+      color: var(--muted);
+      font-size: 1.2rem;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .day-card.open .day-arrow { transform: rotate(180deg); }
+    .day-body {
+      display: none;
+      padding: 0 24px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .day-card.open .day-body { display: block; }
+    .day-body ul { list-style: none; padding-top: 16px; }
+    .day-body ul li {
+      padding: 6px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: flex;
+      gap: 10px;
+    }
+    .day-body ul li::before { content: '→'; color: var(--accent2); flex-shrink: 0; }
+    .panic-note {
+      margin-top: 14px;
+      background: rgba(124,58,237,0.1);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: #c4b5fd;
+    }
+    .day-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .day-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .day-links a:hover { opacity: 0.8; }
+    .btn-test {
+      background: rgba(6,182,212,0.15);
+      border: 1px solid var(--accent2);
+      color: var(--accent2);
+    }
+    .btn-assign {
+      background: rgba(124,58,237,0.15);
+      border: 1px solid var(--accent);
+      color: #a78bfa;
+    }
+    .btn-disabled {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* TOOLS */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .tool-card .icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .tool-card .name { font-weight: 600; font-size: 0.95rem; }
+    .tool-card .desc { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    /* OUTCOMES */
+    .outcomes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .outcome-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .outcome-card .check { color: #4ade80; font-size: 1.2rem; flex-shrink: 0; }
+    .outcome-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🚀 AI-Powered Course</div>
+  <h1>১০ দিনে Web Development</h1>
+  <p>AI ব্যবহার করে Portfolio Website ও Landing Page তৈরি করো — শূন্য থেকে শুরু করে live project পর্যন্ত।</p>
+  <div class="hero-stats">
+    <div class="stat"><strong>১০</strong><span>দিন</span></div>
+    <div class="stat"><strong>২ ঘন্টা</strong><span>প্রতিদিন</span></div>
+    <div class="stat"><strong>২টি</strong><span>Live Project</span></div>
+    <div class="stat"><strong>৫+</strong><span>AI Tools</span></div>
+  </div>
+</div>
+
+<!-- SYLLABUS -->
+<section>
+  <div class="section-title">📅 দৈনিক সিলেবাস</div>
+  <div class="days">
+
+    <!-- Day 1 -->
+    <div class="day-card open">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ১</span>
+          <span class="day-title">ধারণা, পরিচিতি ও মানসিক প্রস্তুতি</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>Web Development কী? (browser, server, internet)</li>
+          <li>HTML, CSS, JavaScript — সহজ ভাষায় পরিচিতি</li>
+          <li>AI কী এবং কীভাবে ব্যবহার করবো (ChatGPT, Bolt.new, v0.dev)</li>
+          <li>Web Development দিয়ে আয়ের উপায় (Fiverr, local clients, templates)</li>
+          <li>কোর্সের রোডম্যাপ ও লক্ষ্য পরিচিতি</li>
+          <li>AI দিয়ে নিজের bio ও tagline লেখা</li>
+        </ul>
+        <div class="panic-note">💡 "প্রথমবারে না বুঝলে সমস্যা নেই" — আজকের দিনটা শুধু বোঝার জন্য।</div>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ২</span>
+          <span class="day-title">HTML ও CSS বেসিক — কোড লেখা শুরু</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>VS Code সেটআপ ও Live Server এক্সটেনশন</li>
+          <li>প্রথম HTML ফাইল তৈরি (head, body, tags)</li>
+          <li>CSS দিয়ে styling (color, font, margin, padding)</li>
+          <li>AI দিয়ে HTML/CSS কোড জেনারেট ও বোঝা</li>
+          <li>"কোড না বুঝলে AI-কে বলো: explain this code line by line"</li>
+        </ul>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ৩</span>
+          <span class="day-title">JavaScript বেসিক — পর্ব ১</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>Variables (let, const), Data Types, console.log</li>
+          <li>Functions ও Events (onclick, onmouseover)</li>
+          <li>DOM manipulation: getElementById, innerHTML, style</li>
+          <li>AI দিয়ে JS কোড লেখা ও বোঝা</li>
+          <li>Mini project: Button click করলে text বদলায়</li>
+        </ul>
+        <div class="panic-note">💡 JS প্রথমে কঠিন লাগে — এটা সবার সাথেই হয়। Error দেখলে AI-তে paste করো।</div>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ৪</span>
+          <span class="day-title">Portfolio: Hero, About ও Skills Section</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>Portfolio structure (Hero, About, Skills, Projects, Contact)</li>
+          <li>AI দিয়ে Navigation + Hero section তৈরি</li>
+          <li>About Me ও Skills section (AI-generated content + code)</li>
+          <li>Google Fonts ও Font Awesome আইকন</li>
+          <li>JS: Smooth scroll navigation, active menu highlight</li>
+        </ul>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ৫</span>
+          <span class="day-title">JavaScript বেসিক — পর্ব ২</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>Arrays ও Loops (for loop) — সহজ উদাহরণ দিয়ে</li>
+          <li>Conditions (if/else)</li>
+          <li>Form validation বেসিক (input খালি থাকলে alert)</li>
+          <li>AI দিয়ে JS debug করা (error paste করে fix)</li>
+          <li>Mini project: Contact form validation</li>
+        </ul>
+        <div class="panic-note">💡 Loop বা condition confusing লাগলে AI-কে বলো "step by step explain করো"।</div>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ৬</span>
+          <span class="day-title">Portfolio: Projects, Contact ও Deployment</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>Projects section (card layout, AI-generated dummy projects)</li>
+          <li>Contact form (HTML + JS validation)</li>
+          <li>Footer + social links</li>
+          <li>JS: Dark/Light mode toggle button</li>
+          <li>Mobile responsive (media queries)</li>
+          <li>GitHub Pages-এ deploy ও live link পাওয়া</li>
+        </ul>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 7 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ৭</span>
+          <span class="day-title">Landing Page: ধারণা, Copywriting ও Structure</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>Landing Page কী, Portfolio থেকে পার্থক্য</li>
+          <li>Sections: Hero, Features, Testimonials, CTA, Footer</li>
+          <li>AI দিয়ে product/service idea ও copywriting</li>
+          <li>v0.dev দিয়ে Landing Page draft তৈরি</li>
+          <li>Wireframe review ও content finalize</li>
+        </ul>
+        <div class="panic-note">💡 সব একসাথে বানাতে হবে না। Section by section এগোও।</div>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 8 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ৮</span>
+          <span class="day-title">Landing Page: Build + JavaScript Integration</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>Hero section (bold headline + CTA button)</li>
+          <li>Features/Benefits section (icon + text cards)</li>
+          <li>Testimonials ও Pricing/CTA section</li>
+          <li>JS: Countdown timer (offer deadline)</li>
+          <li>JS: FAQ accordion (click করলে answer দেখায়)</li>
+        </ul>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 9 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ৯</span>
+          <span class="day-title">Landing Page Polishing ও Deployment</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>পুরো Landing Page responsive check</li>
+          <li>JS: Scroll animation (AOS library)</li>
+          <li>Performance ও design final review</li>
+          <li>GitHub Pages-এ deploy ও live link তৈরি</li>
+          <li>দুটো প্রজেক্টের live link একসাথে review</li>
+        </ul>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 10 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-header-left">
+          <span class="day-num">দিন ১০</span>
+          <span class="day-title">Final Presentation ও পরবর্তী পদক্ষেপ</span>
+        </div>
+        <span class="day-arrow">▼</span>
+      </div>
+      <div class="day-body">
+        <ul>
+          <li>প্রতিটি student Portfolio ও Landing Page present করবে</li>
+          <li>Peer feedback session</li>
+          <li>পরবর্তী রোডম্যাপ: React, Tailwind CSS, Backend basics</li>
+          <li>Freelancing action plan (Fiverr profile, প্রথম gig)</li>
+          <li>Certificate / completion acknowledgment</li>
+        </ul>
+        <div class="day-links">
+          <a href="#" class="btn-test btn-disabled">📝 ক্লাস টেস্ট (শীঘ্রই)</a>
+          <a href="#" class="btn-assign btn-disabled">📌 অ্যাসাইনমেন্ট (শীঘ্রই)</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section style="background: rgba(255,255,255,0.02); max-width: 100%; padding: 60px 20px;">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <div class="section-title">🛠️ ব্যবহৃত AI টুলস</div>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="icon">🤖</div><div class="name">ChatGPT</div><div class="desc">কোড লেখা, বোঝা ও fix</div></div>
+      <div class="tool-card"><div class="icon">✨</div><div class="name">Claude</div><div class="desc">Content ও copywriting</div></div>
+      <div class="tool-card"><div class="icon">🧑‍💻</div><div class="name">GitHub Copilot</div><div class="desc">VS Code-এ live suggestion</div></div>
+      <div class="tool-card"><div class="icon">🎨</div><div class="name">v0.dev</div><div class="desc">UI component জেনারেট</div></div>
+      <div class="tool-card"><div class="icon">🌐</div><div class="name">GitHub Pages</div><div class="desc">Free hosting & deploy</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section>
+  <div class="section-title">🏆 কোর্স শেষে তুমি পাবে</div>
+  <div class="outcomes">
+    <div class="outcome-card"><span class="check">✅</span><p>একটি Live Portfolio Website (with JS features)</p></div>
+    <div class="outcome-card"><span class="check">✅</span><p>একটি Live Landing Page (with JS features)</p></div>
+    <div class="outcome-card"><span class="check">✅</span><p>Basic JavaScript-এর বাস্তব অভিজ্ঞতা</p></div>
+    <div class="outcome-card"><span class="check">✅</span><p>AI টুলস দিয়ে কাজ করার দক্ষতা</p></div>
+    <div class="outcome-card"><span class="check">✅</span><p>GitHub profile ও version control জ্ঞান</p></div>
+    <div class="outcome-card"><span class="check">✅</span><p>Freelancing শুরু করার স্পষ্ট রোডম্যাপ</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>তৈরি করা হয়েছে ভালোবাসা দিয়ে 💜 — AI-Assisted Web Development Course</p>
+</footer>
+
+<script>
+  function toggle(header) {
+    const card = header.closest('.day-card');
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
